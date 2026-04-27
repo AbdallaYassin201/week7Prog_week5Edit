@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Your Recommendations{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Recommended for You</h1>
+  <p id="recMessage">Based on your skills and interests</p>
+</section>
+<div class="courses-grid" id="recGrid">
+  <!-- Recommendation cards -->
+</div>
+<button id="refreshRecBtn" class="btn secondary">Refresh Recommendations</button>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='recommendations.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Browse Courses{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Explore Courses</h1>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by keyword...">
+    <button id="searchBtn" class="btn primary">Search</button>
+  </div>
+</section>
+<div class="filters">
+  <select id="skillFilter">
+    <option value="">All Skills</option>
+    <!-- populated by JS -->
+  </select>
+  <select id="instructorFilter">
+    <option value="">All Instructors</option>
+    <!-- populated by JS -->
+  </select>
+  <select id="sortSelect">
+    <option value="relevance">Sort by Relevance</option>
+    <option value="title">Sort by Title</option>
+  </select>
+</div>
+<div class="courses-grid" id="coursesGrid">
+  <!-- Cards injected here -->
+</div>
+<div class="pagination" id="pagination">
+  <!-- Pagination buttons -->
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='courses.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CourseRec{% endblock %}</title>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <a href="{{ url_for('courses_page') }}">🎓 CourseRec</a>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="{{ url_for('courses_page') }}">Browse</a></li>
+        <li><a href="{{ url_for('recommendations_page') }}">For You</a></li>
+        <li class="user-dropdown">
+          <a href="javascript:void(0)" id="userMenuTrigger">
+            <span id="usernameDisplay"> </span>
+            <span class="arrow">▼</span>
+          </a>
+          <div class="dropdown-content" id="userDropdown">
+            <a href="{{ url_for('profile_page') }}">Profile</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </li>
+      </ul>
+      <button class="hamburger" id="hamburger">☰</button>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>&copy; Abdalla Odeh. All rights reserved.</p>
+  </footer>
+  <!-- Base scripts (unchanged) -->
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token && !window.location.pathname.includes('/login') && !window.location.pathname.includes('/register')) {
+      window.location.href = '/login';
+    }
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user) {
+      document.getElementById('usernameDisplay').innerText = user.username;
+    }
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('show');
+    });
+    document.getElementById('userMenuTrigger').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('userDropdown').classList.toggle('show');
+    });
+    window.onclick = function(e) {
+      if (!e.target.matches('#userMenuTrigger, #userMenuTrigger *')) {
+        document.getElementById('userDropdown').classList.remove('show');
+      }
+    };
+    document.getElementById('logoutBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '/login';
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

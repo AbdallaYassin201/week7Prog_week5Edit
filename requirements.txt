@@ -1,0 +1,9 @@
+Flask
+sqlalchemy
+psycopg2-binary
+PyJWT
+cryptography          
+werkzeug
+sentence-transformers
+scikit-learn
+numpy

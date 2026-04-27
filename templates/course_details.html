@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Course Details{% endblock %}
+{% block content %}
+<div class="course-detail" id="courseDetail">
+  <div class="loading">Loading...</div>
+</div>
+<div class="related-courses-section">
+  <h2>Related Courses</h2>
+  <div class="courses-grid" id="relatedGrid"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const courseId = { course_id };
+</script>
+<script src="{{ url_for('static', filename='courses.js') }}"></script>
+{% endblock %}

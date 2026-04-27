@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="profile-container">
+  <div class="profile-card">
+    <h1>Your Profile</h1>
+    <div id="profileInfo">
+      <!-- filled by JS -->
+    </div>
+    <button id="editProfileBtn" class="btn secondary">Edit Profile</button>
+  </div>
+  <div class="skills-card">
+    <h2>Your Skills</h2>
+    <ul id="skillsList">
+      <!-- skills with proficiency -->
+    </ul>
+    <div class="add-skill-form">
+      <input type="text" id="newSkillName" placeholder="New skill name">
+      <select id="newSkillProficiency">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+      <button id="addSkillBtn" class="btn primary">Add</button>
+    </div>
+  </div>
+  <div class="account-stats">
+    <h2>Account Statistics</h2>
+    <p>Member since: <span id="memberSince"></span></p>
+    <p>Recommendations viewed: <span id="recViewed">0</span></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='profile.js') }}"></script>
+{% endblock %}
