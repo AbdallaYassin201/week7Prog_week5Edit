@@ -123,7 +123,7 @@ def register():
         if conn.execute(select(users_table.c.id).where(users_table.c.email == email)).first():
             return jsonify({'error': 'Email already registered'}), 400
 
-        trans = conn.begin()
+       # trans = conn.begin()
         try:
             ins = insert(users_table).values(
                 username=username, email=email, password=hashed_pw,
@@ -162,9 +162,9 @@ def register():
                         updated_at=datetime.utcnow()
                     )
                 )
-            trans.commit()
+            conn.commit()
         except Exception:
-            trans.rollback()
+            conn.rollback()
             raise
 
     token = create_access_token(identity=str(user_id))
